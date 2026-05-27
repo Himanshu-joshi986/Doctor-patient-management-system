@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    image: doctor-patient-management-system:local
+    container_name: dpms-app
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/doctor_patient_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: hj123
+      APP_JWT_SECRET: abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz123456789
+    ports:
+      - "8080:8080"

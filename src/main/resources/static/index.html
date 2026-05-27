@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Doctor Patient Management</title>
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="auth-view" id="authView">
+            <div class="auth-panel">
+                <div>
+                    <p class="eyebrow">Secure clinical workspace</p>
+                    <h1>Doctor Patient Management</h1>
+                    <p class="lede">Sign in to manage doctors and patient records with role-based access.</p>
+                </div>
+
+                <form class="login-card" id="loginForm">
+                    <div class="brand-mark">DP</div>
+                    <h2>Welcome back</h2>
+                    <label>
+                        Username
+                        <input id="username" name="username" type="text" autocomplete="username" value="admin" required>
+                    </label>
+                    <label>
+                        Password
+                        <input id="password" name="password" type="password" autocomplete="current-password" value="admin123" required>
+                    </label>
+                    <button class="primary-action" type="submit">Sign in</button>
+                    <p class="helper-text">Admin: admin / admin123. Doctor: doctor / doctor123.</p>
+                    <p class="form-message" id="loginMessage" role="alert"></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="dashboard-view hidden" id="dashboardView">
+            <aside class="sidebar">
+                <div class="brand-row">
+                    <div class="brand-mark small">DP</div>
+                    <div>
+                        <strong>DPMS</strong>
+                        <span>Care operations</span>
+                    </div>
+                </div>
+                <nav class="nav-list" aria-label="Dashboard sections">
+                    <button class="nav-item active" type="button" data-section="overview">Overview</button>
+                    <button class="nav-item" type="button" data-section="doctors" id="doctorsNav">Doctors</button>
+                    <button class="nav-item" type="button" data-section="patients">Patients</button>
+                </nav>
+                <button class="ghost-action" id="logoutButton" type="button">Sign out</button>
+            </aside>
+
+            <section class="content-area">
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">Live dashboard</p>
+                        <h2 id="pageTitle">Overview</h2>
+                    </div>
+                    <div class="profile-chip">
+                        <span id="roleBadge">ROLE</span>
+                        <strong id="userBadge">user</strong>
+                    </div>
+                </header>
+
+                <div class="alert hidden" id="appAlert" role="status"></div>
+
+                <section class="section-panel" id="overviewSection">
+                    <div class="stats-grid">
+                        <article class="stat-tile">
+                            <span>Doctors</span>
+                            <strong id="doctorCount">0</strong>
+                        </article>
+                        <article class="stat-tile">
+                            <span>Patients</span>
+                            <strong id="patientCount">0</strong>
+                        </article>
+                        <article class="stat-tile">
+                            <span>Access</span>
+                            <strong id="accessLabel">Read</strong>
+                        </article>
+                    </div>
+                    <div class="workflow-grid">
+                        <article id="doctorWorkflow">
+                            <h3>Doctors</h3>
+                            <p>Maintain doctor profiles, specializations, and contact emails.</p>
+                            <button class="secondary-action" type="button" data-section-jump="doctors">Open doctors</button>
+                        </article>
+                        <article>
+                            <h3>Patients</h3>
+                            <p>Review patient records and update them when your role allows changes.</p>
+                            <button class="secondary-action" type="button" data-section-jump="patients">Open patients</button>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section-panel hidden" id="doctorsSection">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Doctors</h3>
+                            <p>Admin-only management for medical staff.</p>
+                        </div>
+                        <button class="primary-action compact" type="button" id="newDoctorButton">New doctor</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Specialization</th>
+                                    <th>Email</th>
+                                    <th class="actions-col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doctorsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="section-panel hidden" id="patientsSection">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Patients</h3>
+                            <p>Patient records available to admins and doctors.</p>
+                        </div>
+                        <button class="primary-action compact" type="button" id="newPatientButton">New patient</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Disease</th>
+                                    <th class="actions-col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </section>
+    </main>
+
+    <dialog class="record-dialog" id="recordDialog">
+        <form method="dialog" id="recordForm">
+            <div class="dialog-header">
+                <h3 id="dialogTitle">Record</h3>
+                <button class="icon-action" type="button" id="closeDialogButton" aria-label="Close">x</button>
+            </div>
+            <div class="form-grid" id="dialogFields"></div>
+            <p class="form-message" id="dialogMessage" role="alert"></p>
+            <div class="dialog-actions">
+                <button class="ghost-action" type="button" id="cancelDialogButton">Cancel</button>
+                <button class="primary-action compact" type="submit">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="/assets/app.js"></script>
+</body>
+</html>
