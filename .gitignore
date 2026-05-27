@@ -1,0 +1,38 @@
+# Build output
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven wrapper and build helper files
+.mvn/timing.properties
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+*.local
+application-local.properties
+application-dev.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker local overrides
+docker-compose.override.yml
