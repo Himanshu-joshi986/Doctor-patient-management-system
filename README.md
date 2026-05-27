@@ -31,7 +31,9 @@ The UI supports JWT login, role-aware navigation, doctor management for ADMIN us
 ## Docker
 Build and run the app with your existing MySQL running on `localhost:3306`:
 
-```bash
+```powershell
+$env:SPRING_DATASOURCE_PASSWORD="YOUR_MYSQL_PASSWORD"
+$env:APP_JWT_SECRET="CHANGE_THIS_JWT_SECRET_BEFORE_RUNNING"
 docker compose up --build
 ```
 
@@ -46,15 +48,18 @@ Host: localhost
 Port: 3306
 Database: doctor_patient_db
 Username: root
-Password: hj123
+Password: YOUR_MYSQL_PASSWORD
 ```
 
 Docker runs only the Spring Boot app. MySQL is not created by Docker; the app connects to your existing MySQL through `host.docker.internal:3306`.
 
-If your MySQL password is different, pass it when running the container:
+For local use, replace `YOUR_MYSQL_PASSWORD` and `CHANGE_THIS_JWT_SECRET_BEFORE_RUNNING` with your real values in the terminal only. Do not commit real passwords or JWT secrets.
+
+If using `run-docker.ps1`, set the values before running:
 
 ```powershell
-$env:SPRING_DATASOURCE_PASSWORD="your_mysql_password"
+$env:SPRING_DATASOURCE_PASSWORD="YOUR_MYSQL_PASSWORD"
+$env:APP_JWT_SECRET="CHANGE_THIS_JWT_SECRET_BEFORE_RUNNING"
 .\run-docker.ps1
 ```
 
@@ -80,8 +85,8 @@ Run the pushed image with your existing MySQL database:
 docker run -p 8080:8080 \
   -e SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/doctor_patient_db?createDatabaseIfNotExist=true\&allowPublicKeyRetrieval=true\&useSSL=false\&serverTimezone=UTC \
   -e SPRING_DATASOURCE_USERNAME=root \
-  -e SPRING_DATASOURCE_PASSWORD=hj123 \
-  -e APP_JWT_SECRET=abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz123456789 \
+  -e SPRING_DATASOURCE_PASSWORD=YOUR_MYSQL_PASSWORD \
+  -e APP_JWT_SECRET=CHANGE_THIS_JWT_SECRET_BEFORE_RUNNING \
   YOUR_DOCKERHUB_USERNAME/doctor-patient-management-system:latest
 ```
 
